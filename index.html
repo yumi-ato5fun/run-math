@@ -1,0 +1,7 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>坂道暗算</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101317;color:white;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}main{height:100svh;display:grid;align-content:center;justify-items:center;gap:1rem}small{font-size:clamp(1rem,5vmin,2rem);color:#d6dbe0}strong{font-size:min(26vw,48vh);line-height:1.1;white-space:nowrap;letter-spacing:-.045em}main.answer strong{color:#aff6bd}</style>
+<main><small></small><strong></strong></main><script>
+const main=document.querySelector('main'),label=document.querySelector('small'),big=document.querySelector('strong');
+let last='',timer;function next(){let a,b,expr;do{a=10+Math.floor(Math.random()*90);b=10+Math.floor(Math.random()*90);expr=a+'×'+b}while(expr===last);last=expr;main.className='';label.textContent='問題';big.textContent=expr;timer=setTimeout(()=>{main.className='answer';label.textContent=expr+' の答え';big.textContent=a*b;timer=setTimeout(next,2000)},8000)}
+next();async function awake(){try{await navigator.wakeLock.request('screen')}catch{}}awake();document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if(!document.hidden){next();awake()}})
+</script></html>
